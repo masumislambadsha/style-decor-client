@@ -7,9 +7,9 @@ import { RouterProvider } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import { Toaster } from "react-hot-toast";
-import AuthProvider from "./Context/AuthProvider/AuthProvider.jsx";
-import router from "./routes/Router.jsx";
-import { ThemeProvider } from "./Context/ThemeProvider.jsx";
+import AuthProvider from "./Context/AuthProvider/AuthProvider.tsx";
+import router from "./routes/Router.tsx";
+import { ThemeProvider } from "./Context/ThemeProvider.tsx";
 
 const queryClient = new QueryClient();
 
