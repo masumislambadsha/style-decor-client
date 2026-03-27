@@ -21,7 +21,8 @@ const Blog = () => {
             StyleDecor <span className="text-[#ff6a4a]">Blog</span>
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-400">
-            Insights, inspiration, and expert advice for creating the space of your dreams.
+            Insights, inspiration, and expert advice for creating the space of
+            your dreams.
           </p>
         </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
@@ -58,7 +59,9 @@ const Blog = () => {
                   </p>
                   <div className="text-[#ff6a4a] font-bold flex items-center gap-2 group/btn">
                     Read More
-                    <span className="transform translate-x-0 group-hover/btn:translate-x-2 transition-transform duration-300">→</span>
+                    <span className="transform translate-x-0 group-hover/btn:translate-x-2 transition-transform duration-300">
+                      →
+                    </span>
                   </div>
                 </div>
               </Link>

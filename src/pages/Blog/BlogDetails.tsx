@@ -5,10 +5,10 @@ import { ArrowLeft, Clock, User, Share2 } from "lucide-react";
 import { blogPosts } from "../../constants/blogData.tsx";
 const BlogDetails = () => {
   const { id } = useParams();
-  const post = blogPosts.find(p => p.id === parseInt(id));
+  const post = blogPosts.find((p) => p.id === parseInt(id));
   useEffect(() => {
     window.scrollTo(0, 0);
-    if(post) {
+    if (post) {
       document.title = `Style Decor | ${post.title}`;
     }
   }, [post]);
@@ -16,8 +16,13 @@ const BlogDetails = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950">
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-4">Post Not Found</h2>
-          <Link to="/blog" className="text-[#ff6a4a] hover:underline flex items-center gap-2 justify-center">
+          <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-4">
+            Post Not Found
+          </h2>
+          <Link
+            to="/blog"
+            className="text-[#ff6a4a] hover:underline flex items-center gap-2 justify-center"
+          >
             <ArrowLeft size={18} /> Back to Blog
           </Link>
         </div>
@@ -76,9 +81,9 @@ const BlogDetails = () => {
             />
           </div>
           <div className="prose prose-lg dark:prose-invert max-w-none">
-             <div className="text-gray-600 dark:text-gray-400 leading-relaxed whitespace-pre-line text-lg">
-                {post.content}
-             </div>
+            <div className="text-gray-600 dark:text-gray-400 leading-relaxed whitespace-pre-line text-lg">
+              {post.content}
+            </div>
           </div>
         </motion.div>
       </div>
