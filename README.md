@@ -1,320 +1,105 @@
-# ⚜️ STYLE DECOR — CLIENT — THE SHOWROOM
+# Style Decor — Decoration Service Booking Platform (Client)
 
-![SHOWROOM READY](https://img.shields.io/badge/SHOWROOM-OPEN-brightgreen?style=for-the-badge&logo=shopify)
+Book interior design and decoration services online (homes, weddings, offices, events, commercial spaces and hospitality), pay with Stripe, and get a vetted decorator assigned to your project.
 
-> A cinematic, conversion‑driven storefront UI for Style Decor — glossy visuals, tactile micro‑interactions, and ruthless UX for customers who buy.
+**Live:** [style-decor-5b2fb.web.app](https://style-decor-5b2fb.web.app) · **Backend:** [style-decor-server](https://github.com/masumislambadsha/style-decor-server)
 
----
+| Home | Services |
+| --- | --- |
+| ![Style Decor home page](./src/assets/heroSS.png) | ![Decoration services with prices](./src/assets/serviSS.png) |
 
-## 💥 THIS README IS FOR PEOPLE WHO WANT TO LEARN ABOUT HOW IT LOOKS AND SELLS
+## The problem
 
-- If you love bland, leave now.
-- If you obsess over typography, motion, and conversion, stay — you belong here.
+Hiring a decorator usually means phone calls, unclear prices and no way to see who is coming or when. Style Decor puts the service catalogue, prices, booking, payment and decorator assignment in one place, with separate dashboards for customers, decorators and admins.
 
----
+## Features
 
-## ✨ QUICK PITCH — WHAT THIS IS
+**Customers**
+- Browse services by category (home, wedding, office, event, commercial, hospitality) with prices and details
+- Book a service for a date and location, then pay with Stripe Checkout
+- Track bookings and payment history, and manage their profile
+- Check where the service is available on an interactive coverage map
 
-Style Decor — Client is the production‑ready React + Vite frontend that pairs with the Style Decor Server. It showcases products with cinematic galleries, handles cart & checkout UX, connects to payments and auth, and is optimized for speed and conversions.
+**Decorators**
+- Apply to become a decorator from the site
+- See assigned projects, today's schedule and earnings charts
 
-Audience: merchants, designers, and frontend engineers who ship beautiful UIs.
+**Admins**
+- Review decorator applications, and manage decorators, services, users and bookings
+- Assign decorators to bookings
+- Analytics dashboard with booking and revenue charts
 
----
+Routes are protected by role: `PrivateRoute` for signed-in users, `DecoratorRoute` and `AdminRoute` for their dashboards.
 
-## 🔗 LIVE DEMO
+## Tech stack
 
-- Production : https://style-decor-5b2fb.web.app
-- Preview : [preview link](https://style-decor-5b2fb.web.app/)
+| Area | Technology |
+| --- | --- |
+| Framework | React 19 + TypeScript, Vite |
+| Routing | React Router 7 |
+| Styling | Tailwind CSS + DaisyUI |
+| Data | TanStack Query + Axios (with a token-attaching `useAxiosSecure` hook) |
+| Auth | Firebase Authentication (email/password and Google) |
+| Forms | React Hook Form |
+| Maps | Leaflet + React-Leaflet |
+| Charts | Recharts |
+| Animation | Framer Motion, AOS, Lottie |
+| Payments | Stripe Checkout, created by the backend |
+| Hosting | Firebase Hosting |
 
----
-
-## ⚔️ FEATURES — THE SHOWROOM ARSENAL
-
-- 🖼️ Cinematic Product Galleries & Carousels — desktop and mobile ready
-- 🛒 Robust Cart & Checkout UX — Stripe-ready hooks and graceful error handling
-- 🔐 Auth-ready — Firebase or JWT friendly, social login friendly
-- 🎨 Themeable UI — TailwindCSS + DaisyUI (dark/light support)
-- 🎞️ Micro-interactions — Framer Motion + Lottie for delightful polish
-- 🗺️ Maps & Pickup — React-Leaflet integration for store locations
-- 📊 Admin Dashboards — Recharts for sales and product analytics
-- ♿ Accessibility-minded components & keyboard navigation
-- ⚡ Blazing fast HMR (Vite) + optimized production builds
-
----
-
-## 🧰 TECHNOLOGY STACK — THE ARMORY
-
-| Area        | Weaponry                                   |
-| ----------- | ------------------------------------------ |
-| Framework   | React 19                                   |
-| Bundler     | Vite                                       |
-| Styling     | TailwindCSS + DaisyUI                      |
-| Data        | Axios, React Query (@tanstack/react-query) |
-| Animations  | Framer Motion, Lottie                      |
-| Maps        | Leaflet, React-Leaflet                     |
-| Payments    | Stripe                                     |
-| UI icons    | react-icons, lucide-react                  |
-| Dev tooling | ESLint, vite-plugin-react                  |
-
----
-
-## 📦 EXACT NPM PACKAGES (from package.json)
-
-Dependencies:
-
-- @tailwindcss/vite
-- @tanstack/react-query
-- aos
-- axios
-- daisyui
-- firebase
-- firebase-admin
-- framer-motion
-- leaflet
-- lottie-react
-- lucide-react
-- react
-- react-dom
-- react-fast-marquee
-- react-hook-form
-- react-hot-toast
-- react-icons
-- react-leaflet
-- react-loader-spinner
-- react-responsive-carousel
-- react-router
-- stripe
-- sweetalert2
-- swiper
-- tailwindcss
-
-DevDependencies:
-
-- @eslint/js
-- @types/react
-- @types/react-dom
-- @vitejs/plugin-react
-- eslint
-- eslint-plugin-react-hooks
-- eslint-plugin-react-refresh
-- globals
-- vite
-
-(Keep this list synced with package.json — run `cat package.json | jq -r '.dependencies + .devDependencies | keys[]'`)
-
----
-
-## 🚦 QUICKSTART — NO HAND‑HOLDING
+## Getting started
 
 ```bash
 git clone https://github.com/masumislambadsha/style-decor-client.git
 cd style-decor-client
 npm install
-cp .env.example .env
-# edit .env with VITE_API_URL, Firebase keys, STRIPE keys, etc.
-npm run dev
-# open http://localhost:5173
+echo "VITE_API_URL=https://style-decor-server-two.vercel.app" > .env   # or your local server
+npm run dev   # http://localhost:5173
 ```
 
-Build:
+Production build:
 
 ```bash
 npm run build
 npm run preview
 ```
- 
----
 
-## ⚙️ ENVIRONMENT (Vite IMPORTANT NOTES)
+### Environment variables
 
-Vite exposes env vars starting with VITE\_. Example `.env`:
+| Variable | Purpose |
+| --- | --- |
+| `VITE_API_URL` | Base URL of the Style Decor API |
 
-```
-VITE_API_URL=https://style-decor-server-two.vercel.app
-VITE_FIREBASE_API_KEY=...
-VITE_FIREBASE_AUTH_DOMAIN=...
-VITE_FIREBASE_PROJECT_ID=...
-VITE_STRIPE_PK=pk_live_...
-```
+The Firebase web config lives in `src/Firebase/firebase.init.ts`. Replace it with your own Firebase project to run against your own auth.
 
-Do not commit secrets. Use Vercel/Netlify/GH Actions secrets for production.
+## Routes
 
----
+| Area | Routes |
+| --- | --- |
+| Public | `/`, `/services`, `/services/:id`, `/service-coverage`, `/be-a-decorator`, `/about`, `/blog`, `/blog/:id`, `/contact`, `/help`, `/privacy`, `/terms`, `/login`, `/register` |
+| Customer | `/dashboard/bookings`, `/dashboard/payment-history`, `/dashboard/profile`, `/dashboard/payment-success`, `/dashboard/payment-cancelled` |
+| Decorator | `/dashboard/decorator`, `/dashboard/decorator/projects`, `/dashboard/decorator/schedule`, `/dashboard/decorator/earnings` |
+| Admin | `/dashboard/admin/analytics`, `/dashboard/admin/manage-bookings`, `/dashboard/admin/manage-decorators`, `/dashboard/admin/manage-services`, `/dashboard/admin/manage-user`, `/dashboard/admin/decorator-applications` |
 
-## 🗺 ROUTES / PAGES (EXPECTED)
-
-- / — Home / hero & featured products
-- /products — Listing with search & filters
-- /products/:id — Product details & variants
-- /cart — Cart preview
-- /checkout — Payment flow (Stripe)
-- /auth/login — Login / Register
-- /account — Orders & profile
-- /admin — Admin dashboard (protected)
-
-Replace with actual router export when you want this table exact.
-
----
-
-## 📁 FULL EXPANDED FOLDER SNAPSHOT — MATCHING YOUR PROJECT
-
-(Updated to reflect the file tree in your screenshots — capitalization and folder names preserved.)
+## Project structure
 
 ```
-style-decor-client
-├── .firebase/
-├── dist/
-├── node_modules/
-├── public/
-│   ├── favicon.svg
-│   ├── FooterImg.jpg
-│   └── vite.svg
-├── src/
-│   ├── assets/
-│   ├── Components/
-│   │   ├── Error/
-││   │   │   └── ErrorPage.jsx
-│   │   ├── Footer/
-│   │   │   └── Footer.jsx
-│   │   ├── ForbiddenPage/
-│   │   │   └── Forbidden.jsx
-│   │   ├── Logo/
-│   │   │   ├── CollapsedLogo.jsx
-│   │   │   └── Logo.jsx
-│   │   ├── Navbar/
-│   │   │   └── Navbar.jsx
-│   │   ├── ServiceCard/
-│   │   │   └── ServiceCard.jsx
-│   │   └── Spinner/
-│   │       └── LoadingSpinner.jsx
-│   ├── Context/
-│   │   ├── AuthContext/
-│   │   │   └── AuthContext.jsx
-│   │   └── AuthProvider/
-│   │       └── AuthProvider.jsx
-│   ├── Firebase/
-│   │   └── firebase.init.js
-│   ├── Hooks/
-│   │   ├── useAuth.jsx
-│   │   ├── useAxiosSecure.jsx
-│   │   ├── useDecorators.jsx
-│   │   ├── useRole.jsx
-│   │   ├── useServices.jsx
-│   │   └── useUserProfile.jsx
-│   ├── layouts/
-│   │   ├── DashboardLayout/
-│   │   │   ├── AdminDashboard/
-│   │   │   │   ├── Analytics/Analytics.jsx
-│   │   │   │   ├── DecoratorApplications/DecoratorApplications.jsx
-│   │   │   │   ├── ManageBookings/ManageBookings.jsx
-│   │   │   │   ├── ManageDecorators/ManageDecorators.jsx
-│   │   │   │   ├── ManageServices/ManageServices.jsx
-│   │   │   │   └── ManageUser/ManageUser.jsx
-│   │   │   ├── Dashboard/
-│   │   │   │   ├── MyBookings/MyBookings.jsx
-│   │   │   │   ├── MyProfile/MyProfile.jsx
-│   │   │   ├── Payment/
-│   │   │   │   ├── PaymentCancelled.jsx
-│   │   │   │   └── PaymentSuccess.jsx
-│   │   │   ├── PaymentHistory/PaymentHistory.jsx
-│   │   │   ├── UserDashboard/UserDashboard.jsx
-│   │   │   ├── UserProfile/
-│   │   │   ├── DecoratorDashboard/
-│   │   │   │   ├── AssignedProjects/AssignedProjects.jsx
-│   │   │   │   ├── Earnings/Earnings.jsx
-│   │   │   │   └── TodaySchedule/TodaySchedule.jsx
-│   │   │   ├── Sidebar/
-│   │   │   │   ├── Sidebar.jsx
-│   │   │   └── DashboardLayout.jsx
-│   │   ├── RootLayout/RootLayout.jsx
-│   │   └── RootLayout.jsx
-│   ├── pages/
-│   ├── routes/
-│   ├── App.css
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── .env
-├── .firebaserc
-├── .gitignore
-├── eslint.config.js
-├── firebase.json
-├── index.html
-├── package.json
-├── package-lock.json
-├── README.md
-├── tailwind.config.js
-└── vite.config.js
+src/
+├── Components/      # Navbar, Footer, ServiceCard, Logo, skeletons, spinner, error pages
+├── Context/         # AuthContext + AuthProvider (Firebase auth state)
+├── Firebase/        # Firebase app init
+├── Hooks/           # useAuth, useAxiosSecure, useRole, useServices, useDecorators, ...
+├── constants/
+├── layouts/
+│   ├── RootLayout/
+│   └── DashboardLayout/   # Sidebar + customer, decorator and admin dashboards
+├── pages/           # Home (hero, categories, coverage map, top decorators, FAQ, ...),
+│                    # Services, ServiceDetails, BeADecorator, Auth, Blog, About, ...
+└── routes/          # Router + PrivateRoute, DecoratorRoute, AdminRoute
 ```
 
-> Notes:
->
-> - I capitalized "Components", "Context", "Firebase", "Hooks", and "layouts" to match your screenshots.
-> - Key files you highlighted: `src/layouts/DashboardLayout/Sidebar/Sidebar.jsx`, `src/Firebase/firebase.init.js`, `src/Components/Footer/Footer.jsx`, `src/App.jsx`, `src/main.jsx`.
+## Contact
 
-If that tree still differs, run the command below in project root and paste the result back here — I will replace the curated tree with the exact output.
-
-```bash
-npx tree-cli -a -I 'node_modules|dist'
-# or
-tree -a -I 'node_modules|dist' -L 4
-```
-
----
-
-## 🖼 SHOWROOM IMAGES
-
-Add high‑quality screenshots to `/docs` and reference them here:
-
-<p align="center">
-  <img src="./src/assets/heroSS.png" alt="Hero" width="820"/>
-</p>
-
-<p align="center">
-  <img src="./src/assets/serviSS.png" alt="Product detail" width="820"/>
-</p>
-
----
-
-## 🧭 DESIGN PHILOSOPHY — BEAUTY SELLS
-
-- Every pixel earns its place.
-- Micro‑animations explain affordances — not distract.
-- Performance is design: faster = better conversion.
-- Accessibility is non‑negotiable.
-
----
-
-## 🛠 CONTRIBUTING — SHIP OR SHAME
-
-Contribute if you can improve the product:
-
-- Fork → Branch (`feature/<name>` / `fix/<name>`) → Commit → PR
-- Run `npm run lint` before pushing
-- Keep PRs focused and document UX changes
-- Add tests where applicable
-
-Small, deliberate changes > giant unfocused PRs.
-
----
-
-## 📬 CONTACT
 - GitHub: [masumislambadsha](https://github.com/masumislambadsha)
-- Email: <mohammadbadsha468@example.com>
-- Linkedin :  [Masum Islam Badsha](https://www.linkedin.com/in/masum-islam-badsha/)
-
----
-
-> “Design is the silent ambassador of your brand.” — Paul Rand
-
----
-
-## 📜 LICENSE
-
-MIT © masumislambadsha — See [LICENSE](./LICENSE)
-
----
-
-## 🏁 FINAL WORD
-
-This README now reflects your real project layout (Sidebar, DashboardLayout, Components, Hooks, Firebase init file, etc.). Want me to:
+- LinkedIn: [Masum Islam Badsha](https://www.linkedin.com/in/masum-islam-badsha/)
+- Email: [mohammadbadsha468@gmail.com](mailto:mohammadbadsha468@gmail.com)
